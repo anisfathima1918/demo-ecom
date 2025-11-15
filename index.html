@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ani Collection</title>
+  <meta name="description" content="Ani Collection" />
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">Ani</div>
+        <div>
+          <h1>Ani Collection</h1>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Search products, e.g. dress, red..." />
+      </div>
+
+      <div class="actions">
+        <a href="index.html">Home</a>
+        <button id="viewFavorites" class="outline">Favorites ♥</button>
+        <button id="cartOpen" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 style="margin:0">Products</h2>
+          <div class="small muted">Showing <span id="resultsCount">0</span> items</div>
+        </div>
+
+        <div id="products" class="products-grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="cart">
+          <h3>Your Cart</h3>
+          <div class="small muted">Items are stored locally in your browser</div>
+          <div id="cartList" class="cart-list" style="margin-top:12px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div>
+              <div class="small muted">Subtotal</div>
+              <div id="cartSubtotal" style="font-weight:800">₹0.00</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button id="checkout" class="btn">Checkout</button>
+              <button id="clearCart" class="outline">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h4 style="margin:0">Filters</h4>
+          <div style="margin-top:8px">
+            <label class="small">Category</label>
+            <select id="categoryFilter" style="width:100%;padding:8px;border-radius:8px;margin-top:6px">
+              <option value="all">All</option>
+            </select>
+          </div>
+          <div style="margin-top:12px">
+            <label class="small">Sort</label>
+            <select id="sort" style="width:100%;padding:8px;border-radius:8px;margin-top:6px">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="alpha">Name A → Z</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- product details modal -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div>
+          <img id="modalImg" src="" alt="product image" />
+        </div>
+        <div>
+          <h2 id="modalTitle">Product</h2>
+          <div id="modalPrice" style="font-size:20px;font-weight:800;margin-top:6px">₹0</div>
+          <div id="modalDesc" class="small muted" style="margin-top:10px"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <input id="modalQty" type="number" min="1" value="1" style="width:80px;padding:8px;border-radius:8px;border:1px solid #e6e9ef" />
+            <button id="modalAdd" class="btn">Add to cart</button>
+            <button id="modalClose" class="outline">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- tiny footer -->
+    <footer style="margin-top:28px;text-align:center;color:var(--muted)" class="small">&copy; 2025 Ani Collection. All rights reserved.</footer>
+  </div>
+
+ <script src="script.js"></script>
+</body>
+</html>
